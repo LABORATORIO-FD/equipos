@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Técnico - Laboratorio FTTH</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--primary); color: #fff; padding: 1.5rem 2rem; }
+    header h1 { font-size: 1.4rem; }
+    header p { font-size: 0.9rem; color: #94a3b8; margin-top: 0.25rem; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+    .toolbar { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .search-box {
+      flex: 1; min-width: 250px; padding: 0.7rem 1rem;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 999px; background: #dbeafe;
+      color: #1e40af; margin-bottom: 0.75rem; width: fit-content;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .btn {
+      display: inline-block; text-align: center; background: var(--accent);
+      color: #fff; text-decoration: none; padding: 0.6rem 1rem;
+      border-radius: 6px; font-size: 0.9rem; font-weight: 500; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Centro de Documentación y Configuración de Equipos</h1>
+  <p>Repositorio técnico para cuadrillas de campo, contratistas y laboratorio</p>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <input type="text" id="buscador" class="search-box" placeholder="Buscar por modelo (ej. VSOL, ZTE, RAX15, TP-Link, GM630)...">
+  </div>
+
+  <div class="grid" id="lista-manuales">
+    <div class="card" data-tags="vsol ax3000 hg5013-4g router wifi">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>Router VSOL AX3000 (HG5013-4G)</h3>
+        <p>Acceso 192.168.131.1, modo puerta de enlace, desactivación de malla y ajuste de canal 5G (161).</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1VIy_e9nJCkjYkaR6RdbGHtY3KAwsVGmS/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+
+    <div class="card" data-tags="tp-link xx530 onu router credenciales">
+      <div>
+        <span class="badge">PNG • Ficha Rápida</span>
+        <h3>ONU Router TP-Link XX530</h3>
+        <p>Credenciales de administrador y valores predeterminados de redes Wi-Fi 2.4G y 5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1tYqJf-bf-apxuBKHhO0jjDBKZap8ysns/view?usp=drivesdk" target="_blank">Ver Ficha PNG</a>
+    </div>
+
+    <div class="card" data-tags="fiber systems rax15 router wifi">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>Router Fiber Systems RAX15</h3>
+        <p>Conexión puerto WAN 1, acceso 192.168.1.254 y gestión de SSID unificado 2.4G / 5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1EYhbJ-nVNXKZmg0dSxDFLVsuBl1cfebL/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+
+    <div class="card" data-tags="navigator sm166110 sumec onu dhcp">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Navigator SM166110 (SUMEC)</h3>
+        <p>Acceso 192.168.101.1, configuración de servidor DHCP (HGU) y rango de pool LAN.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1ZJveCX-3gOV0CAzLHsLYTqOjIqJSZ233/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+
+    <div class="card" data-tags="zte zxhn 6600p onu router vlan">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router ZXHN 6600P</h3>
+        <p>Acceso 192.168.1.1, configuración de VLAN WAN IP, región EE. UU. y múltiples SSID 2.4G/5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1nEt9ZshxMmB4cyrBABtVff4ZqDJJ1NK8/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+
+    <div class="card" data-tags="gm630 onu router vlan wifi">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router GM630</h3>
+        <p>Configuración de conexión WAN DHCP con Tag VLAN, región 5G y seguridad Wi-Fi.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1S_tExRWt5boEBdD4RBPw2_uV1Oa6w8Uz/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+
+    <div class="card" data-tags="american-pon amx-3000 onu router vlan">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router American-PON AMX-3000</h3>
+        <p>Configuración WAN VLAN Tag, ajuste de banda 160 MHz en 5G y credenciales SSID.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1mciPUcw2RvoE1_F0H8TsCxbg8KR4KwI6/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buscador = document.getElementById('buscador');
+  const tarjetas = document.querySelectorAll('.card');
+
+  buscador.addEventListener('input', (e) => {
+    const termino = e.target.value.toLowerCase();
+    tarjetas.forEach(card => {
+      const texto = (card.innerText + ' ' + card.dataset.tags).toLowerCase();
+      card.style.display = texto.includes(termino) ? 'flex' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
