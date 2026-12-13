@@ -1,179 +1,176 @@
-!DOCTYPE html
-html lang=es
-head
-  meta charset=UTF-8
-  meta name=viewport content=width=device-width, initial-scale=1.0
-  titlePortal Técnico - Laboratorio FTTHtitle
-  style
-    root {
-      --primary #0f172a;
-      --accent #2563eb;
-      --accent-hover #1d4ed8;
-      --bg #f8fafc;
-      --card #ffffff;
-      --text #1e293b;
-      --muted #64748b;
-      --border #e2e8f0;
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Técnico - Laboratorio FTTH</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
-     { box-sizing border-box; margin 0; padding 0; font-family 'Segoe UI', system-ui, sans-serif; }
-    body { background var(--bg); color var(--text); line-height 1.5; }
-    header { background var(--primary); color #fff; padding 1.5rem 2rem; }
-    header h1 { font-size 1.4rem; }
-    header p { font-size 0.9rem; color #94a3b8; margin-top 0.25rem; }
-    .container { max-width 1100px; margin 2rem auto; padding 0 1.5rem; }
-    .toolbar { display flex; flex-direction column; gap 1rem; margin-bottom 1.5rem; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--primary); color: #fff; padding: 1.5rem 2rem; }
+    header h1 { font-size: 1.4rem; }
+    header p { font-size: 0.9rem; color: #94a3b8; margin-top: 0.25rem; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+    .toolbar { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
     .search-box {
-      width 100%; padding 0.75rem 1rem;
-      border 1px solid var(--border); border-radius 8px; font-size 0.95rem;
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
     }
-    .filters { display flex; gap 0.5rem; flex-wrap wrap; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .filter-btn {
-      padding 0.45rem 1rem; border 1px solid var(--border); border-radius 999px;
-      background #fff; color var(--text); font-size 0.88rem; font-weight 500;
-      cursor pointer; transition all 0.2s;
+      padding: 0.45rem 1rem; border: 1px solid var(--border); border-radius: 999px;
+      background: #fff; color: var(--text); font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
     }
-    .filter-btnhover { border-color var(--accent); color var(--accent); }
-    .filter-btn.active { background var(--accent); color #fff; border-color var(--accent); }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .grid {
-      display grid; grid-template-columns repeat(auto-fill, minmax(300px, 1fr)); gap 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
     }
     .card {
-      background var(--card); border 1px solid var(--border); border-radius 10px;
-      padding 1.25rem; display flex; flex-direction column; justify-content space-between;
-      box-shadow 0 1px 3px rgba(0,0,0,0.05);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .badge {
-      display inline-block; font-size 0.75rem; font-weight 600;
-      padding 0.2rem 0.6rem; border-radius 999px; background #dbeafe;
-      color #1e40af; margin-bottom 0.75rem; width fit-content;
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 999px; background: #dbeafe;
+      color: #1e40af; margin-bottom: 0.75rem; width: fit-content;
     }
-    .badge.firmware { background #fef3c7; color #92400e; }
-    .badge.video { background #dcfce7; color #166534; }
-    .card h3 { font-size 1.05rem; margin-bottom 0.5rem; }
-    .card p { font-size 0.88rem; color var(--muted); margin-bottom 1.25rem; }
+    .badge.firmware { background: #fef3c7; color: #92400e; }
+    .badge.video { background: #dcfce7; color: #166534; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
     .btn {
-      display inline-block; text-align center; background var(--accent);
-      color #fff; text-decoration none; padding 0.6rem 1rem;
-      border-radius 6px; font-size 0.9rem; font-weight 500; transition background 0.2s;
+      display: inline-block; text-align: center; background: var(--accent);
+      color: #fff; text-decoration: none; padding: 0.6rem 1rem;
+      border-radius: 6px; font-size: 0.9rem; font-weight: 500; transition: background 0.2s;
     }
-    .btnhover { background var(--accent-hover); }
+    .btn:hover { background: var(--accent-hover); }
     .empty-msg {
-      display none; text-align center; color var(--muted);
-      padding 2rem; background #fff; border 1px dashed var(--border); border-radius 10px;
+      display: none; text-align: center; color: var(--muted);
+      padding: 2rem; background: #fff; border: 1px dashed var(--border); border-radius: 10px;
     }
-  style
-head
-body
+  </style>
+</head>
+<body>
 
-header
-  h1Centro de Documentación y Configuración de Equiposh1
-  pRepositorio técnico para cuadrillas de campo, contratistas y laboratoriop
-header
+<header>
+  <h1>Centro de Documentación y Configuración de Equipos</h1>
+  <p>Repositorio técnico para cuadrillas de campo, contratistas y laboratorio</p>
+</header>
 
-div class=container
-  div class=toolbar
-    input type=text id=buscador class=search-box placeholder=Buscar por modelo (ej. VSOL, ZTE, RAX15, TP-Link, GM630, firmware)...
-    div class=filters
-      button class=filter-btn active data-filter=todosTodosbutton
-      button class=filter-btn data-filter=manualManuales PDFbutton
-      button class=filter-btn data-filter=videoVideosbutton
-      button class=filter-btn data-filter=firmwareFirmwarebutton
-    div
-  div
+<div class="container">
+  <div class="toolbar">
+    <input type="text" id="buscador" class="search-box" placeholder="Buscar por modelo (ej. VSOL, ZTE, RAX15, TP-Link, GM630, firmware)...">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="manual">Manuales PDF</button>
+      <button class="filter-btn" data-filter="video">Videos</button>
+      <button class="filter-btn" data-filter="firmware">Firmware</button>
+    </div>
+  </div>
 
-  div class=grid id=lista-manuales
-    !-- MANUALES PDF Y FICHAS --
-    div class=card data-category=manual data-tags=vsol ax3000 hg5013-4g router wifi manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3Router VSOL AX3000 (HG5013-4G)h3
-        pAcceso 192.168.131.1, modo puerta de enlace, desactivación de malla y ajuste de canal 5G (161).p
-      div
-      a class=btn href=httpsdrive.google.comfiled1VIy_e9nJCkjYkaR6RdbGHtY3KAwsVGmSviewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+  <div class="grid" id="lista-manuales">
+    <div class="card" data-category="manual" data-tags="vsol ax3000 hg5013-4g router wifi manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>Router VSOL AX3000 (HG5013-4G)</h3>
+        <p>Acceso 192.168.131.1, modo puerta de enlace, desactivación de malla y ajuste de canal 5G (161).</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1VIy_e9nJCkjYkaR6RdbGHtY3KAwsVGmS/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    div class=card data-category=manual data-tags=tp-link xx530 onu router credenciales imagen png
-      div
-        span class=badgePNG • Ficha Rápidaspan
-        h3ONU Router TP-Link XX530h3
-        pCredenciales de administrador y valores predeterminados de redes Wi-Fi 2.4G y 5G.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1tYqJf-bf-apxuBKHhO0jjDBKZap8ysnsviewusp=drivesdk target=_blankVer Ficha PNGa
-    div
+    <div class="card" data-category="manual" data-tags="tp-link xx530 onu router credenciales imagen png">
+      <div>
+        <span class="badge">PNG • Ficha Rápida</span>
+        <h3>ONU Router TP-Link XX530</h3>
+        <p>Credenciales de administrador y valores predeterminados de redes Wi-Fi 2.4G y 5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1tYqJf-bf-apxuBKHhO0jjDBKZap8ysns/view?usp=drivesdk" target="_blank">Ver Ficha PNG</a>
+    </div>
 
-    div class=card data-category=manual data-tags=fiber systems rax15 router wifi manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3Router Fiber Systems RAX15h3
-        pConexión puerto WAN 1, acceso 192.168.1.254 y gestión de SSID unificado 2.4G  5G.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1EYhbJ-nVNXKZmg0dSxDFLVsuBl1cfebLviewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+    <div class="card" data-category="manual" data-tags="fiber systems rax15 router wifi manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>Router Fiber Systems RAX15</h3>
+        <p>Conexión puerto WAN 1, acceso 192.168.1.254 y gestión de SSID unificado 2.4G / 5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1EYhbJ-nVNXKZmg0dSxDFLVsuBl1cfebL/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    div class=card data-category=manual data-tags=navigator sm166110 sumec onu dhcp manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3ONU Navigator SM166110 (SUMEC)h3
-        pAcceso 192.168.101.1, configuración de servidor DHCP (HGU) y rango de pool LAN.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1ZJveCX-3gOV0CAzLHsLYTqOjIqJSZ233viewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+    <div class="card" data-category="manual" data-tags="navigator sm166110 sumec onu dhcp manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Navigator SM166110 (SUMEC)</h3>
+        <p>Acceso 192.168.101.1, configuración de servidor DHCP (HGU) y rango de pool LAN.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1ZJveCX-3gOV0CAzLHsLYTqOjIqJSZ233/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    div class=card data-category=manual data-tags=zte zxhn 6600p onu router vlan manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3ONU Router ZXHN 6600Ph3
-        pAcceso 192.168.1.1, configuración de VLAN WAN IP, región EE. UU. y múltiples SSID 2.4G5G.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1nEt9ZshxMmB4cyrBABtVff4ZqDJJ1NK8viewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+    <div class="card" data-category="manual" data-tags="zte zxhn 6600p onu router vlan manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router ZXHN 6600P</h3>
+        <p>Acceso 192.168.1.1, configuración de VLAN WAN IP, región EE. UU. y múltiples SSID 2.4G/5G.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1nEt9ZshxMmB4cyrBABtVff4ZqDJJ1NK8/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    div class=card data-category=manual data-tags=gm630 onu router vlan wifi manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3ONU Router GM630h3
-        pConfiguración de conexión WAN DHCP con Tag VLAN, región 5G y seguridad Wi-Fi.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1S_tExRWt5boEBdD4RBPw2_uV1Oa6w8Uzviewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+    <div class="card" data-category="manual" data-tags="gm630 onu router vlan wifi manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router GM630</h3>
+        <p>Configuración de conexión WAN DHCP con Tag VLAN, región 5G y seguridad Wi-Fi.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1S_tExRWt5boEBdD4RBPw2_uV1Oa6w8Uz/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    div class=card data-category=manual data-tags=american-pon amx-3000 onu router vlan manual pdf
-      div
-        span class=badgePDF • Guía de Configuraciónspan
-        h3ONU Router American-PON AMX-3000h3
-        pConfiguración WAN VLAN Tag, ajuste de banda 160 MHz en 5G y credenciales SSID.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1mciPUcw2RvoE1_F0H8TsCxbg8KR4KwI6viewusp=drivesdk target=_blankAbrir  Descargar PDFa
-    div
+    <div class="card" data-category="manual" data-tags="american-pon amx-3000 onu router vlan manual pdf">
+      <div>
+        <span class="badge">PDF • Guía de Configuración</span>
+        <h3>ONU Router American-PON AMX-3000</h3>
+        <p>Configuración WAN VLAN Tag, ajuste de banda 160 MHz en 5G y credenciales SSID.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1mciPUcw2RvoE1_F0H8TsCxbg8KR4KwI6/view?usp=drivesdk" target="_blank">Abrir / Descargar PDF</a>
+    </div>
 
-    !-- FIRMWARE Y ARCHIVOS DE CONFIGURACIÓN --
-    div class=card data-category=firmware data-tags=vsol hg5013 hg5013-4g firmware bin router actualizacion
-      div
-        span class=badge firmwareBIN • Firmwarespan
-        h3Firmware Router V-SOL HG5013h3
-        pArchivo binario oficial de firmware (.bin) para actualización del router V-SOL HG5013.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1Aowau0dWe51EXcNlcsMWzktl_j-DLn15viewusp=drivesdk target=_blankDescargar Firmware (.bin)a
-    div
+    <div class="card" data-category="firmware" data-tags="vsol hg5013 hg5013-4g firmware bin router actualizacion">
+      <div>
+        <span class="badge firmware">BIN • Firmware</span>
+        <h3>Firmware Router V-SOL HG5013</h3>
+        <p>Archivo binario oficial de firmware (.bin) para actualización del router V-SOL HG5013.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1Aowau0dWe51EXcNlcsMWzktl_j-DLn15/view?usp=drivesdk" target="_blank">Descargar Firmware (.bin)</a>
+    </div>
 
-    div class=card data-category=firmware data-tags=vsol hg5013 hg5013-4g configuracion xml respaldo backup
-      div
-        span class=badge firmwareXML • Archivo de Configuraciónspan
-        h3Configuración Base V-SOL HG5013h3
-        pArchivo de respaldoplantilla XML con parámetros preconfigurados para carga directa en el router V-SOL HG5013.p
-      div
-      a class=btn href=httpsdrive.google.comfiled1_ggGfZ1v1osrDVYlT4XTBBy0YI4pTnH0viewusp=drivesdk target=_blankDescargar XMLa
-    div
+    <div class="card" data-category="firmware" data-tags="vsol hg5013 hg5013-4g configuracion xml respaldo backup">
+      <div>
+        <span class="badge firmware">XML • Archivo de Configuración</span>
+        <h3>Configuración Base V-SOL HG5013</h3>
+        <p>Archivo de respaldo/plantilla XML con parámetros preconfigurados para carga directa en el router V-SOL HG5013.</p>
+      </div>
+      <a class="btn" href="https://drive.google.com/file/d/1_ggGfZ1v1osrDVYlT4XTBBy0YI4pTnH0/view?usp=drivesdk" target="_blank">Descargar XML</a>
+    </div>
+  </div>
 
-    !-- AQUÍ PUEDES PEGAR TUS TARJETAS DE VIDEOS CON data-category=video --
-  div
-
-  div id=sin-resultados class=empty-msg
+  <div id="sin-resultados" class="empty-msg">
     No hay elementos disponibles en esta categoría o búsqueda todavía.
-  div
-div
+  </div>
+</div>
 
-script
+<script>
   const buscador = document.getElementById('buscador');
   const botonesFiltro = document.querySelectorAll('.filter-btn');
   const tarjetas = document.querySelectorAll('.card');
@@ -185,11 +182,11 @@ script
     const termino = buscador.value.toLowerCase();
     let visibles = 0;
 
-    tarjetas.forEach(card = {
+    tarjetas.forEach(card => {
       const categoriaCard = card.dataset.category;
       const texto = (card.innerText + ' ' + card.dataset.tags).toLowerCase();
 
-      const coincideCategoria = (categoriaActual === 'todos')  (categoriaCard === categoriaActual);
+      const coincideCategoria = (categoriaActual === 'todos') || (categoriaCard === categoriaActual);
       const coincideTexto = texto.includes(termino);
 
       if (coincideCategoria && coincideTexto) {
@@ -200,12 +197,12 @@ script
       }
     });
 
-    sinResultados.style.display = visibles === 0  'block'  'none';
+    sinResultados.style.display = visibles === 0 ? 'block' : 'none';
   }
 
-  botonesFiltro.forEach(btn = {
-    btn.addEventListener('click', () = {
-      botonesFiltro.forEach(b = b.classList.remove('active'));
+  botonesFiltro.forEach(btn => {
+    btn.addEventListener('click', () => {
+      botonesFiltro.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       categoriaActual = btn.dataset.filter;
       filtrarTarjetas();
@@ -213,7 +210,7 @@ script
   });
 
   buscador.addEventListener('input', filtrarTarjetas);
-script
+</script>
 
-body
-html
+</body>
+</html>
